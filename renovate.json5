@@ -13,7 +13,7 @@
     },
     {
       // istio base/istiod/gateway are released and versioned in lockstep, so
-      // group them into a single PR. kiali-server stays on its own.
+      // group them into a single PR.
       matchDatasources: ["helm"],
       matchPackageNames: ["base", "istiod", "gateway"],
       groupName: "istio",
