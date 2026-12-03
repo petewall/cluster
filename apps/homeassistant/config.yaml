@@ -22,5 +22,12 @@ data:
     recorder:
       db_url: !secret recorder_db_url
 
+    # Enable the Prometheus metrics endpoint
+    prometheus:
+      filter:
+        include_domains:
+          - climate
+          - sensor
+
     logger:
       default: warning
