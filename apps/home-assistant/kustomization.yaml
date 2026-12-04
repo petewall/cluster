@@ -14,4 +14,5 @@ resources:
 #  - integrations/tplink.yaml
 #  - integrations/tuya.yaml
 #  - integrations/unifi.yaml
+  - integrations/unifi-secret.yaml
   - integrations/unifiprotect.yaml
