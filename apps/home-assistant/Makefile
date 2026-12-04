@@ -10,7 +10,7 @@ TPLINK_OP :=
 TUYA_OP :=
 
 SECRETS := \
-	integrations/unifiprotect-secret.yaml
+	integrations/unifi-secret.yaml
 
 .PHONY: all
 all: $(SECRETS)
@@ -21,7 +21,7 @@ UNIFI_OP := op://Lab/Home Assistant Unifi Account
 UNIFI_USERNAME = $(shell op read --account my.1password.com "$(UNIFI_OP)/username")
 UNIFI_PASSWORD = $(shell op read --account my.1password.com "$(UNIFI_OP)/password")
 
-integrations/unifiprotect-secret.yaml:
+integrations/unifi-secret.yaml:
 	kubectl create secret generic unifi \
 		--namespace home-assistant \
 		--from-literal=username="$(UNIFI_USERNAME)" \
