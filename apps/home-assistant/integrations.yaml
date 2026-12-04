@@ -1,0 +1,95 @@
+---
+# NOTE: Many of these integrations require OAuth/multi-step config flows or
+# credentials. HomeAssistantIntegration supports single-step Config Flows (and
+# Generic Camera confirm); complex flows may need to be completed in the HA UI.
+# These CRs are created as a trial starting point.
+
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: alexa-devices
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: alexa_devices
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: icloud
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: icloud
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: ecobee
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: ecobee
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: decora-wifi
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: decora_wifi
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: synology-dsm
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: synology_dsm
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: tplink
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: tplink
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: tuya
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: tuya
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: unifi
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: unifi
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: unifiprotect
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: unifiprotect

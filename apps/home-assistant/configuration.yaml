@@ -1,0 +1,27 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantConfiguration
+metadata:
+  name: home
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  reloadStrategy: auto
+  configuration: |
+    homeassistant:
+      name: Home
+      unit_system: us_customary
+      time_zone: America/New_York
+
+    default_config:
+
+    # Enable the Prometheus metrics endpoint
+    prometheus:
+      filter:
+        include_domains:
+          - climate
+          - sensor
+
+    logger:
+      default: warning

@@ -1,0 +1,19 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistant
+metadata:
+  name: home
+  namespace: home-assistant
+spec:
+  version: "stable"
+  storage:
+    size: 5Gi
+    storageClassName: synology-iscsi
+  service:
+    type: ClusterIP
+  bootstrap:
+    enabled: true
+    credentials:
+      secretRef:
+        name: ha-admin
+    createApiToken: true
