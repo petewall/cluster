@@ -1,0 +1,10 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: synology-dsm
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: synology_dsm

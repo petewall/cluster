@@ -1,0 +1,23 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: unifiprotect
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home
+  domain: unifiprotect
+  configuration:
+    host:
+      value: https://192.168.1.1/
+    username:
+      secretKeyRef:
+        name: unifi
+        key: username
+    password:
+      secretKeyRef:
+        name: unifi
+        key: password
+    verify_ssl:
+      value: "false"
