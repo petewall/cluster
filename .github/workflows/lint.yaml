@@ -30,4 +30,3 @@ jobs:
           directory: .temp/rendered
           config: .kube-linter.yaml
           format: plain
-

@@ -6,13 +6,6 @@ resources:
   - helm-release.yaml
   - homeassistant.yaml
   - configuration.yaml
-#  - integrations/alexa-devices.yaml
-#  - integrations/decora-wifi.yaml
-#  - integrations/ecobee.yaml
-#  - integrations/icloud.yaml
-#  - integrations/synology-dsm.yaml
-#  - integrations/tplink.yaml
-#  - integrations/tuya.yaml
-#  - integrations/unifi.yaml
+
   - integrations/unifi-secret.yaml
   - integrations/unifiprotect.yaml

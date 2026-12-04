@@ -50,7 +50,7 @@ spec:
     telemetryServices:
       node-exporter:
         deploy: true
-    
+
       kube-state-metrics:
         deploy: true
         # Passed through to the kube-state-metrics subchart. Sized to observed
@@ -61,12 +61,12 @@ spec:
             memory: 64Mi
           limits:
             memory: 128Mi
-    
+
       beyla:
         deploy: true
         k8sCache:
           replicas: 1
-    
+
       opencost:
         deploy: false
         metricsSource: custom
@@ -79,23 +79,22 @@ spec:
             password_key: metricsPassword
             external:
               url: "https://prometheus-prod-10-prod-us-central-0.grafana.net/api/prom"
-    
+
       kepler:
         deploy: false
-    
+
       k8s-manifest-tail:
         deploy: false
         config:
           objects:
-            - { apiVersion: v1, kind: Pod }
-            - { apiVersion: apps/v1, kind: Deployment }
-            - { apiVersion: apps/v1, kind: StatefulSet }
-            - { apiVersion: apps/v1, kind: DaemonSet }
-    
+            - {apiVersion: v1, kind: Pod}
+            - {apiVersion: apps/v1, kind: Deployment}
+            - {apiVersion: apps/v1, kind: StatefulSet}
+            - {apiVersion: apps/v1, kind: DaemonSet}
+
       sdkInjector:
         deploy: true
         allowedConfigMapWriters: system:serviceaccount:monitoring:grafana-cloud-alloy-daemonset,system:serviceaccount:monitoring:grafana-cloud-alloy-deployment
-
 
     alloy-operator:
       # Passed through to the alloy-operator subchart. Sized to observed
