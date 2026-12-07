@@ -6,5 +6,5 @@ metadata:
   namespace: home-assistant
 spec:
   homeAssistantRef:
-    name: home
+    name: home-assistant
   domain: ecobee

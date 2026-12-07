@@ -2,7 +2,7 @@
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistant
 metadata:
-  name: home
+  name: home-assistant
   namespace: home-assistant
 spec:
   version: "stable"
@@ -15,5 +15,5 @@ spec:
     enabled: true
     credentials:
       secretRef:
-        name: ha-admin
+        name: home-assistant-admin
     createApiToken: true

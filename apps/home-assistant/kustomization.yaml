@@ -4,8 +4,13 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - helm-release.yaml
+  - home-assistant-admin-secret.yaml
   - homeassistant.yaml
   - configuration.yaml
+  - layout/floors.yaml
+  - layout/rooms-upstairs.yaml
+  - layout/rooms-main.yaml
+  - layout/rooms-basement.yaml
 
   - integrations/unifi-secret.yaml
   - integrations/unifiprotect.yaml

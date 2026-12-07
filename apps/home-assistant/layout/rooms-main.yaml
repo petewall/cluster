@@ -1,0 +1,88 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: garage
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Garage
+  floorName: main
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: kitchen
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Kitchen
+  floorName: main
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: family-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Family Room
+  floorName: main
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: mud-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Mud Room
+  floorName: main
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: office
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Office
+  floorName: main
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: outside
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Outside
+  floorName: main
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: living-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Living Room
+  floorName: main
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: dining-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Dining Room
+  floorName: main

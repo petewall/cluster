@@ -6,7 +6,7 @@ metadata:
   namespace: home-assistant
 spec:
   homeAssistantRef:
-    name: home
+    name: home-assistant
   domain: unifiprotect
   configuration:
     host:
@@ -19,5 +19,9 @@ spec:
       secretKeyRef:
         name: unifi
         key: password
+    api_key:
+      secretKeyRef:
+        name: unifi
+        key: api-key
     verify_ssl:
       value: "false"

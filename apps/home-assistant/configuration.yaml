@@ -2,11 +2,11 @@
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantConfiguration
 metadata:
-  name: home
+  name: home-assistant
   namespace: home-assistant
 spec:
   homeAssistantRef:
-    name: home
+    name: home-assistant
   reloadStrategy: auto
   configuration: |
     homeassistant:

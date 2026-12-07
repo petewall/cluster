@@ -1,0 +1,33 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantFloor
+metadata:
+  name: basement
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Basement
+  level: -1
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantFloor
+metadata:
+  name: main
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Main
+  level: 0
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantFloor
+metadata:
+  name: upstairs
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Upstairs
+  level: 1

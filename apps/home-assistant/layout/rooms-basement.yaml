@@ -1,0 +1,44 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: guest-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Guest Room
+  floorName: basement
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: utility-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Utility Room
+  floorName: basement
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: basement-kitchenette
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Basement Kitchenette
+  floorName: basement
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: basement-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Basement
+  floorName: basement

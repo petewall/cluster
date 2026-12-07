@@ -1,0 +1,66 @@
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: betsies-office
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: "Betsy's Office"
+  floorName: upstairs
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: graces-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: "Grace's Room"
+  floorName: upstairs
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: zachs-room
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: "Zach's Room"
+  floorName: upstairs
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: main-bedroom
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Main Bedroom
+  floorName: upstairs
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: main-bathroom
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Main Bathroom
+  floorName: upstairs
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantArea
+metadata:
+  name: upstairs-hallway
+  namespace: home-assistant
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  name: Upstairs Hallway
+  floorName: upstairs
