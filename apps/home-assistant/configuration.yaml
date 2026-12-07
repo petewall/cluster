@@ -12,7 +12,7 @@ spec:
     homeassistant:
       name: Home
       unit_system: us_customary
-      time_zone: America/New_York
+      time_zone: America/Chicago
 
     default_config:
 

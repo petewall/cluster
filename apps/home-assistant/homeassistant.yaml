@@ -17,3 +17,13 @@ spec:
       secretRef:
         name: home-assistant-admin
     createApiToken: true
+    analytics: false
+    location:
+      name: Home
+      latitude: "44.01415087726375"
+      longitude: "-92.49517952272663"
+      elevation: 0
+      unitSystem: us_customary
+      currency: USD
+      country: US
+      timeZone: America/Chicago

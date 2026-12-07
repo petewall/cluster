@@ -1,0 +1,51 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ha-user-reconciler
+  namespace: home-assistant
+spec:
+  schedule: "*/10 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: ha-user-reconciler
+        spec:
+          serviceAccountName: ha-user-reconciler
+          restartPolicy: OnFailure
+          containers:
+            - name: reconcile
+              image: python:3.12-slim
+              command:
+                - sh
+                - -c
+                - pip install --quiet --disable-pip-version-check websocket-client >/tmp/pip.log && python /app/reconcile.py
+              env:
+                - name: NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
+                - name: HA_URL
+                  value: http://home-assistant.home-assistant.svc.cluster.local:8123
+                - name: HA_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: home-assistant-homeassistant-api-token
+                      key: token
+                - name: DRY_RUN
+                  value: "false"
+                - name: PROTECTED_USERS
+                  value: "admin"
+              volumeMounts:
+                - name: script
+                  mountPath: /app
+                  readOnly: true
+          volumes:
+            - name: script
+              configMap:
+                name: ha-user-reconciler

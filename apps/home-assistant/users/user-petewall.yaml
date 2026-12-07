@@ -1,0 +1,19 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: ha-user-petewall
+  namespace: home-assistant
+spec:
+  encryptedData:
+    password: AgB7bohOmX9HY1Jf1hRXRo0ieAcwJomxAuckl76LQ6s9Nf6JyBGlh6Ts3ep4TI9LAh8vGPmyAMZvh5TfxvucRTmQIkB6XY3FjVSGuDcW/85ngrnIcZWR14+zDmx5Fjo1vF4mQMRFRKzPViZuir9jdSnkt4AdpHzA57Cft5z9QPOvZRCZfNemunGfJ4VX2DWr0+2atIJH7eH3Y6Rm/SdDtj26DSPm70O4Xsc0g8qnMSaWp+DcgXxP+CVj+mO/RL9M0NstEpZ/euDe9W/cy7nzMSX+0XNhT2XWSLTsypiJdbb3ZRjz8UOf/QTF1YVBy7ZGvuiiCkBfL0q5FSupWIlYO5JWqvIX9EQcJairlvrA6iX7LWXH1k14L5fptBkdMApD+HypxJ1enD0i1l543S/6bCUlLzzfWQJfrWFM2GMDMrykw3KO2VzNF8Jr6t8/aaD4Lq5wbBswdCMYJvjaGt/KNZ2Jqc+WNF7u8mbbgy7KQBogc5iYhTm+Lc/Jyu4eaOi8PrLzLN5k8W537cTQdtIg0/m/cSIsNVbpHqPJesKCNOfGSNlJhL4xyfQzuIZpDyQIZc1J5tyGH/jtbHRfYdP9ukki2VO0LRl2ZMhLca23klMgq+ARQ8ItHBbu3raz0t6U8b4kVf4AMNrSO0c9hgGW5Qzwb8EuSH0F1tbFpdM8BqFP0jYeuXUUNgK06fb6Wjy5h4Mew34t2AyaGLuVin/CtlfyvHFh4VRytoZnHLMu8BiLqXZrlSMDttJFA3ptkx99JyR0LA==
+    username: AgCj4tuAf5JOJH978RxqNHDl8A6wqh2JBG9gddXTI5yrp6MCPQF8a9m8mSaBzmq9M2JN3cvyBNUUptrozYwykBwuj4iS3YrYQg8DxD186QlwmMxg5MnROXdEc0BhtPSSdRNb2hgstMHLKOM9HZ8ZNE9IidfzOCXRUl3wK8vTjRAbXF4wNWQVAxVgsT7MPh35a4sVeXU4vMpCnxZgneQ+jphQzcMe1G2V/lgLX1uo/tPSWDKY0qKVqRIkZ+UvitwrnyBlKg6qE9arepzCnDn2qknJV7QC5IEfjsbpORoecQxXcL1XeTvhRkMNqq+qVKBUCpILWH3izN39zWVWNsINW+sYE9oz8Xybjmozqi6zYYo0YRtb5560bwNfaM2VKVcXB5mX1zka67eg/lqG6rjJhH9H13u0QeWK8+PLWkoQvqZFYe6fCBbWxStO4A0Gj0zSUk96xT25ESSx/cvTZUJ9aCa+L/bOIylyVR17YumpnGjUk2VzC4jZlc67vNCrpRlKWV/ruzn84EPw1Rq0usRiF4Gd2IrXuIZQTsHwIzF89CbMZQKWfVaryei9b0B3CZgWr0nR1JB9xSaMsg/PoIxJoXCxVGItv1/mtMjcXNgf7NTnyA5MDGdySaAz6lJZjPElUXmXyPpaAxpiprJ7/tzCL997i2g3znMwgPqbXWrD3+i7GN3K+TGNl8A8lYQBK+EviBgakwKjtTk/4g==
+  template:
+    metadata:
+      annotations:
+        ha.petewall.net/display-name: Pete Wall
+        ha.petewall.net/groups: system-admin
+      labels:
+        ha.petewall.net/managed-user: "true"
+      name: ha-user-petewall
+      namespace: home-assistant
