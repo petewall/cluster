@@ -8,7 +8,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Garage
-  floorName: main
+  floorName: Main
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -19,7 +19,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Kitchen
-  floorName: main
+  floorName: Main
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -30,7 +30,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Family Room
-  floorName: main
+  floorName: Main
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -41,7 +41,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Mud Room
-  floorName: main
+  floorName: Main
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -52,7 +52,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Office
-  floorName: main
+  floorName: Main
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -63,7 +63,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Outside
-  floorName: main
+  floorName: Main
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -74,7 +74,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Living Room
-  floorName: main
+  floorName: Main
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -85,4 +85,4 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Dining Room
-  floorName: main
+  floorName: Main

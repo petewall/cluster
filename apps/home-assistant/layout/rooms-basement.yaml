@@ -8,7 +8,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Guest Room
-  floorName: basement
+  floorName: Basement
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -19,7 +19,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Utility Room
-  floorName: basement
+  floorName: Basement
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -30,7 +30,7 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Basement Kitchenette
-  floorName: basement
+  floorName: Basement
 ---
 apiVersion: ha.homeassistant.io/v1
 kind: HomeAssistantArea
@@ -41,4 +41,4 @@ spec:
   homeAssistantRef:
     name: home-assistant
   name: Basement
-  floorName: basement
+  floorName: Basement
