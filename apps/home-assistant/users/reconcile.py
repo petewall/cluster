@@ -89,13 +89,20 @@ def main():
             if not user:
                 print(f"create user {username}")
                 if not DRY_RUN:
+                    created = ha.call(
+                        "config/auth/create",
+                        name=spec["name"],
+                        group_ids=spec["groups"],
+                        local_only=False,
+                    )
+                    user_id = created["user"]["id"] if isinstance(created, dict) and "user" in created else created["id"]
                     ha.call(
                         "config/auth_provider/homeassistant/create",
-                        name=spec["name"],
+                        user_id=user_id,
                         username=username,
                         password=spec["password"],
                     )
-                # Next run will converge groups/password/active state.
+                # Next run will converge any drift.
                 continue
 
             if user.get("system_generated") or user.get("is_owner"):
