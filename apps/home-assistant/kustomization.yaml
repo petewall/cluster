@@ -11,6 +11,7 @@ resources:
   - layout/rooms-upstairs.yaml
   - layout/rooms-main.yaml
   - layout/rooms-basement.yaml
+  - users
 
   - integrations/unifi-secret.yaml
   - integrations/unifiprotect.yaml

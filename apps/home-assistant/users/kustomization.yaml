@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - rbac.yaml
   - cronjob.yaml
+  - user-petewall.yaml
 configMapGenerator:
   - name: ha-user-reconciler
     namespace: home-assistant
