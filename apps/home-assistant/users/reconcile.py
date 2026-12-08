@@ -51,13 +51,13 @@ def list_managed_secrets():
 class HAWS:
     def __init__(self):
         self.ws = create_connection(HA_WS_URL, timeout=30)
-        self.msg_id = 0
         first = json.loads(self.ws.recv())
         assert first["type"] == "auth_required"
         self.ws.send(json.dumps({"type": "auth", "access_token": HA_TOKEN}))
         auth = json.loads(self.ws.recv())
         if auth.get("type") != "auth_ok":
             raise RuntimeError(f"HA auth failed: {auth}")
+        self.msg_id = 0
 
     def call(self, msg_type, **kwargs):
         self.msg_id += 1
@@ -81,29 +81,23 @@ def main():
     ha = HAWS()
     try:
         users = ha.call("config/auth/list")
-        creds = ha.call("config/auth_provider/homeassistant/list")
-        creds_by_username = {c["username"]: c for c in creds}
-        users_by_id = {u["id"]: u for u in users}
+        users_by_username = {u["username"]: u for u in users if u.get("username")}
 
         # Create or update desired users.
         for username, spec in desired.items():
-            cred = creds_by_username.get(username)
-            if not cred:
+            user = users_by_username.get(username)
+            if not user:
                 print(f"create user {username}")
                 if not DRY_RUN:
                     ha.call(
                         "config/auth_provider/homeassistant/create",
                         name=spec["name"],
-                        user_id=None,
                         username=username,
                         password=spec["password"],
                     )
+                # Next run will converge groups/password/active state.
                 continue
 
-            user = users_by_id.get(cred.get("user_id"))
-            if not user:
-                print(f"credential exists but user missing for {username}", file=sys.stderr)
-                continue
             if user.get("system_generated") or user.get("is_owner"):
                 print(f"skip protected/system user {username}")
                 continue
@@ -119,16 +113,15 @@ def main():
                 print(f"update user {username}: {updates}")
                 if not DRY_RUN:
                     ha.call("config/auth/update", user_id=user["id"], **updates)
-            # Password sync: always reset (simple/idempotent enough).
+
             print(f"set password {username}")
             if not DRY_RUN:
                 ha.call("config/auth_provider/homeassistant/admin_change_password", user_id=user["id"], password=spec["password"])
 
         # Lock unmanaged local users (never delete).
-        for cred in creds:
-            username = cred["username"]
-            user = users_by_id.get(cred.get("user_id"))
-            if not user or user.get("system_generated") or user.get("is_owner"):
+        for user in users:
+            username = user.get("username")
+            if not username or user.get("system_generated") or user.get("is_owner"):
                 continue
             if username in PROTECTED_USERS or username in desired:
                 continue
