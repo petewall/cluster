@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: ha-user-reconciler
+  name: user-reconciler
   namespace: home-assistant
 spec:
   schedule: "*/10 * * * *"
@@ -14,9 +14,9 @@ spec:
       template:
         metadata:
           labels:
-            app: ha-user-reconciler
+            app: user-reconciler
         spec:
-          serviceAccountName: ha-user-reconciler
+          serviceAccountName: user-reconciler
           restartPolicy: OnFailure
           containers:
             - name: reconcile
@@ -48,4 +48,4 @@ spec:
           volumes:
             - name: script
               configMap:
-                name: ha-user-reconciler
+                name: user-reconciler

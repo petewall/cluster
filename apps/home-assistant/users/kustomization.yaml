@@ -6,7 +6,7 @@ resources:
   - cronjob.yaml
   - user-petewall.yaml
 configMapGenerator:
-  - name: ha-user-reconciler
+  - name: user-reconciler
     namespace: home-assistant
     files:
       - reconcile.py
