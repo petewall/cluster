@@ -50,6 +50,13 @@ spec:
     telemetryServices:
       node-exporter:
         deploy: true
+        # Passed through to the prometheus-node-exporter subchart.
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 100Mi
 
       kube-state-metrics:
         deploy: true
@@ -66,6 +73,13 @@ spec:
         deploy: true
         k8sCache:
           replicas: 1
+          # Passed through to the beyla subchart k8s cache deployment.
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 100Mi
 
       opencost:
         deploy: false
@@ -127,3 +141,45 @@ spec:
             create: false
             name: grafana-cloud-fleet-management
             namespace: monitoring
+
+  # The chart exposes no values for beyla k8s-cache securityContext or the
+  # remove-alloy hook job TTL, so patch them here (applied by Flux and by the
+  # lint render script) to satisfy kube-linter / cluster hardening.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: beyla-k8s-cache
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: beyla-k8s-cache
+              spec:
+                template:
+                  spec:
+                    securityContext:
+                      runAsNonRoot: true
+                      runAsUser: 65532
+                      runAsGroup: 65532
+                      seccompProfile:
+                        type: RuntimeDefault
+                    containers:
+                      - name: beyla-cache
+                        securityContext:
+                          allowPrivilegeEscalation: false
+                          readOnlyRootFilesystem: true
+                          capabilities:
+                            drop:
+                              - ALL
+          - target:
+              kind: Job
+              name: k8s-monitoring-remove-alloy-and-finalizer
+            patch: |
+              apiVersion: batch/v1
+              kind: Job
+              metadata:
+                name: k8s-monitoring-remove-alloy-and-finalizer
+              spec:
+                ttlSecondsAfterFinished: 300
