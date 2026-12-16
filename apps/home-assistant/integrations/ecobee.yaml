@@ -8,3 +8,12 @@ spec:
   homeAssistantRef:
     name: home-assistant
   domain: ecobee
+  configuration:
+    username:
+      secretKeyRef:
+        name: ecobee
+        key: username
+    password:
+      secretKeyRef:
+        name: ecobee
+        key: password

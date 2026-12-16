@@ -64,3 +64,18 @@ integrations/unifi-secret.yaml:
 		--from-literal=api-key="$(UNIFI_API_KEY)" \
 		--dry-run=client -o yaml | \
 	kubeseal --cert ../../sealed-secrets.cert --format yaml > $@
+
+##@ Ecobee
+# Reads credentials from 1Password and creates a SealedSecret.
+
+ECOBEE_OP := op://Private/Ecobee
+ECOBEE_USERNAME = $(shell op read --account my.1password.com "$(ECOBEE_OP)/username")
+ECOBEE_PASSWORD = $(shell op read --account my.1password.com "$(ECOBEE_OP)/password")
+
+integrations/ecobee-secret.yaml:
+	kubectl create secret generic ecobee \
+		--namespace home-assistant \
+		--from-literal=username="$(ECOBEE_USERNAME)" \
+		--from-literal=password="$(ECOBEE_PASSWORD)" \
+		--dry-run=client -o yaml | \
+	kubeseal --cert ../../sealed-secrets.cert --format yaml > $@
