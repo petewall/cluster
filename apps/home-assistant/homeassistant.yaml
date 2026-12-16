@@ -5,7 +5,7 @@ metadata:
   name: home-assistant
   namespace: home-assistant
 spec:
-  version: "stable"
+  version: "2026.12.2"
   storage:
     size: 5Gi
     storageClassName: synology-iscsi
