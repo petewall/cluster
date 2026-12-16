@@ -1,0 +1,26 @@
+{
+  "integrations": [
+    {
+      "domain": "unifiprotect",
+      "flow": [
+        {
+          "step_id": "user",
+          "input": {
+            "next_step_id": "full"
+          }
+        },
+        {
+          "step_id": "full",
+          "input": {
+            "host": "192.168.1.1",
+            "port": 443,
+            "verify_ssl": false,
+            "username": {"secretKeyRef": {"name": "unifi", "key": "username"}},
+            "password": {"secretKeyRef": {"name": "unifi", "key": "password"}},
+            "api_key": {"secretKeyRef": {"name": "unifi", "key": "api-key"}}
+          }
+        }
+      ]
+    }
+  ]
+}

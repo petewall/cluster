@@ -29,6 +29,26 @@ home-assistant-admin-secret.yaml:
 		--dry-run=client -o yaml | \
 	kubeseal --cert ../../sealed-secrets.cert --format yaml > $@
 
+
+# Integrations
+
+
+##@ TP-Link / KASA
+# Reads credentials from 1Password and creates a SealedSecret.
+
+TPLINK_OP := op://Private/TP-Link
+TPLINK_USERNAME = $(shell op read --account my.1password.com "$(TPLINK_OP)/username")
+TPLINK_PASSWORD = $(shell op read --account my.1password.com "$(TPLINK_OP)/password")
+
+integrations/tplink-secret.yaml:
+	kubectl create secret generic tplink \
+		--namespace home-assistant \
+		--from-literal=username="$(TPLINK_USERNAME)" \
+		--from-literal=password="$(TPLINK_PASSWORD)" \
+		--dry-run=client -o yaml | \
+	kubeseal --cert ../../sealed-secrets.cert --format yaml > $@
+
+
 ##@ UniFi Protect
 # Reads credentials from 1Password and creates a SealedSecret.
 UNIFI_OP := op://Lab/Home Assistant Unifi Account

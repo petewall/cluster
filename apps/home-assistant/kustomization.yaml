@@ -12,6 +12,10 @@ resources:
   - layout/rooms-main.yaml
   - layout/rooms-basement.yaml
   - users
+  - integrations-reconciler
 
   - integrations/unifi-secret.yaml
-  - integrations/unifiprotect.yaml
+  # - integrations/unifiprotect.yaml  # multi-step flow; handled by integrations-reconciler
+  - integrations/tplink-secret.yaml
+  - integrations/tplink.yaml
+  - virtual-service.yaml
