@@ -1,0 +1,21 @@
+# Gitleaks configuration for this repo.
+# Extends the built-in gitleaks ruleset (detects common tokens/keys/passwords).
+# See: https://github.com/gitleaks/gitleaks
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "SealedSecret encrypted payloads and known non-secret fixtures"
+regexTarget = "match"
+regexes = [
+  # SealedSecrets encryptedData values are sealed (encrypted) envelopes, not plaintext.
+  # They start with "Ag" (kubeseal v1 format) and are long base64 strings.
+  '''Ag[A-Za-z0-9+/=]{50,}''',
+]
+paths = [
+  # Public certificate for the sealed-secrets controller (not a secret).
+  '''sealed-secrets\.cert$''',
+  # Generated render/lint output (gitignored).
+  '''^\.temp/''',
+]

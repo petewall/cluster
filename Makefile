@@ -31,12 +31,20 @@ bootstrap: ## Run Flux Bootstrap to enable GitOps.
 
 ##@ Testing
 
-.PHONY: lint lint-yaml lint-kube render clean
-lint: lint-yaml lint-kube ## Run all linters.
+.PHONY: lint lint-yaml lint-kube lint-secrets render clean
+lint: lint-yaml lint-kube lint-secrets ## Run all linters.
 
 YAML_FILES := $(shell find . -name '*.yaml' -not -path './.temp/*')
 lint-yaml: ## Lint YAML files.
 	yamllint $(YAML_FILES)
+
+lint-secrets: ## Scan for plaintext Kubernetes Secrets and leaked credentials.
+	./scripts/lint/check-secrets.sh
+	@if command -v gitleaks >/dev/null 2>&1; then \
+		gitleaks git --redact --config .gitleaks.toml; \
+	else \
+		echo "gitleaks not installed; skipping credential scan (install: brew install gitleaks)"; \
+	fi
 
 # Every Flux HelmRelease (tracked files only; '^kind:' is the top-level doc kind,
 # so sourceRef references and the flux-system components are excluded).
