@@ -57,12 +57,20 @@ while IFS= read -r idx; do
   echo "Rendering $name (chart=$chart, version=${version:-latest}, repo=$url)" >&2
 
   rendered="$(mktemp)"
-  helm template "$name" "$chart" \
-    --repo "$url" \
-    ${version:+--version "$version"} \
-    --namespace "$ns" \
-    --include-crds \
-    --values "$values" >"$rendered"
+  if [[ "$url" == oci://* ]]; then
+    helm template "$name" "${url%/}/$chart" \
+      ${version:+--version "$version"} \
+      --namespace "$ns" \
+      --include-crds \
+      --values "$values" >"$rendered"
+  else
+    helm template "$name" "$chart" \
+      --repo "$url" \
+      ${version:+--version "$version"} \
+      --namespace "$ns" \
+      --include-crds \
+      --values "$values" >"$rendered"
+  fi
   rm -f "$values"
 
   # Apply any Flux kustomize postRenderers so the linter sees the same patched
