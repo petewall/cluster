@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: homeassistant
-  namespace: homeassistant
+  namespace: home-assistant
   annotations:
     ignore-check.kube-linter.io/run-as-non-root: "the Home Assistant image runs as root and manages /config at runtime; not built for non-root"
     ignore-check.kube-linter.io/no-read-only-root-fs: "Home Assistant writes throughout /config and its runtime dirs; not built for a read-only root filesystem"

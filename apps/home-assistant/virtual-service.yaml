@@ -12,6 +12,6 @@ spec:
   http:
     - route:
         - destination:
-            host: home-assistant
+            host: homeassistant
             port:
-              number: 8123
+              number: 80

@@ -1,6 +1,4 @@
 ---
-# Namespace for the Home Assistant operator and managed Home Assistant resources.
-# The operator is configured to watch only this namespace (namespace-scoped RBAC).
 apiVersion: v1
 kind: Namespace
 metadata:
