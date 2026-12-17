@@ -21,6 +21,9 @@ K8S_CA = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
 def k8s_get(path):
     req = urllib.request.Request(K8S_API + path, headers={"Authorization": f"Bearer {K8S_TOKEN}"})
     ctx = ssl.create_default_context(cafile=K8S_CA)
+    # Python 3.13+ enforces VERIFY_X509_STRICT; some in-cluster CAs lack key usage extensions.
+    if hasattr(ssl, "VERIFY_X509_STRICT"):
+        ctx.verify_flags &= ~ssl.VERIFY_X509_STRICT
     with urllib.request.urlopen(req, context=ctx) as resp:
         return json.load(resp)
 

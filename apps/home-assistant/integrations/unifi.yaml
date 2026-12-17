@@ -20,6 +20,6 @@ spec:
         name: unifi
         key: password
     port:
-      value: "443"
+      value: 443
     verify_ssl:
-      value: "false"
+      value: false
