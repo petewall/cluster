@@ -2,7 +2,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: homeassistant
+  name: home-assistant
   namespace: home-assistant
   annotations:
     ignore-check.kube-linter.io/run-as-non-root: "the Home Assistant image runs as root and manages /config at runtime; not built for non-root"
@@ -13,14 +13,14 @@ spec:
     type: Recreate  # single RWO volume — never two pods at once
   selector:
     matchLabels:
-      app: homeassistant
+      app: home-assistant
   template:
     metadata:
       labels:
-        app: homeassistant
+        app: home-assistant
     spec:
       containers:
-        - name: homeassistant
+        - name: home-assistant
           image: ghcr.io/home-assistant/home-assistant:2026.12.2
           ports:
             - containerPort: 8123
@@ -66,12 +66,12 @@ spec:
       volumes:
         - name: config-file
           configMap:
-            name: homeassistant-config
+            name: home-assistant-config
         - name: secrets
           secret:
-            secretName: homeassistant-secrets
+            secretName: home-assistant-secrets
         - name: state
           persistentVolumeClaim:
-            claimName: homeassistant
+            claimName: home-assistant
         - name: tmp
           emptyDir: {}

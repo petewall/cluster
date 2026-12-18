@@ -2,7 +2,7 @@
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
-  name: homeassistant
+  name: home-assistant
   namespace: home-assistant
 spec:
   hosts:
@@ -12,6 +12,6 @@ spec:
   http:
     - route:
         - destination:
-            host: homeassistant
+            host: home-assistant
             port:
               number: 80
