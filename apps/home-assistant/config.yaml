@@ -8,6 +8,18 @@ data:
   configuration.yaml: |
     default_config:
 
+    # Behind Istio sidecar (and the ingress gateway). HA rejects X-Forwarded-For
+    # from untrusted proxies, which surfaces as 400 "reverse proxy not set up".
+    # 127.0.0.6 is the Istio sidecar inbound capture address; private ranges
+    # cover in-cluster proxy hops (sidecar/gateway pod IPs).
+    http:
+      use_x_forwarded_for: true
+      trusted_proxies:
+        - 127.0.0.0/8
+        - 10.0.0.0/8
+        - 172.16.0.0/12
+        - 192.168.0.0/16
+
     # Recorder history → the dedicated homeassistant_k8s Postgres DB (isolated
     # from the external HAOS). The full connection string is in secrets.yaml.
     recorder:

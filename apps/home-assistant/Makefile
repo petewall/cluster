@@ -10,7 +10,7 @@ all: home-assistant-secrets.yaml
 # IMPORTANT: the password must be URL-safe (letters/digits) — it's embedded the db_url below.
 HOMEASSISTANT_DB_USER = $(shell op read --account my.1password.com "op://Lab/Home Assistant Database/username")
 HOMEASSISTANT_DB_PASS = $(shell op read --account my.1password.com "op://Lab/Home Assistant Database/password")
-DB_URL = postgresql://$(HOMEASSISTANT_DB_USER):$(HOMEASSISTANT_DB_PASS)@postgres-rw.databases.svc.cluster.local/home_assistant?sslmode=require
+DB_URL = postgresql://$(HOMEASSISTANT_DB_USER):$(HOMEASSISTANT_DB_PASS)@postgres-rw.databases.svc.cluster.local/homeassistant_k8s?sslmode=require
 
 home-assistant-secrets.yaml:
 	kubectl create secret generic home-assistant-secrets \
