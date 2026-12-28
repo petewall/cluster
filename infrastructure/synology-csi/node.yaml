@@ -3,6 +3,8 @@
 #   - cluster-wide `secrets` RBAC removed (see secret-rbac.yaml)
 #   - all kubelet host paths remapped to the MicroK8s snap dir
 #     (/var/snap/microk8s/common/var/lib/kubelet) so the node plugin registers
+#   - the node plugin explicitly runs as root; v1.4+ defaults to UID 1000,
+#     which cannot manage sockets or mounts in root-owned host paths
 #   - resource requests/limits added
 # The node plugin stays privileged: iSCSI attach + mount into the host mount
 # namespace (via --chroot-dir=/host, using the host's open-iscsi) require it.
@@ -67,7 +69,11 @@ spec:
       containers:
         - name: csi-driver-registrar
           securityContext:
-            privileged: true
+            allowPrivilegeEscalation: false
+            runAsNonRoot: false
+            runAsUser: 0
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: Always
           image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
           args:
@@ -97,6 +103,8 @@ spec:
         - name: csi-plugin
           securityContext:
             privileged: true
+            runAsNonRoot: false
+            runAsUser: 0
           imagePullPolicy: IfNotPresent
           image: synology/synology-csi:v1.4.1
           args:

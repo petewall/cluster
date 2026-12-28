@@ -3,6 +3,8 @@
 #   - `secrets` and snapshot RBAC removed (see secret-rbac.yaml; no snapshotter)
 #   - privileged/SYS_ADMIN/allowPrivilegeEscalation dropped from all containers
 #     (the controller only makes DSM API calls + local-socket RPC; no host access)
+#   - all controller containers run as UID 1000 so sidecars can access the
+#     Synology driver's UID-1000 Unix socket without extra capabilities
 #   - resource requests/limits added
 apiVersion: v1
 kind: ServiceAccount
@@ -67,7 +69,6 @@ metadata:
   name: synology-csi-controller
   namespace: synology-csi
   annotations:
-    ignore-check.kube-linter.io/run-as-non-root: "upstream CSI sidecar + synology-csi images run as root; controller does no host access but the images are not built for non-root"
     ignore-check.kube-linter.io/no-read-only-root-fs: "CSI sidecar images are not built for a read-only root filesystem"
 spec:
   serviceName: "synology-csi-controller"
@@ -82,6 +83,10 @@ spec:
     spec:
       serviceAccountName: csi-controller-sa
       hostNetwork: true  # resolve the DSM host (storage.localdomain) via the node's LAN DNS
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
       containers:
         - name: csi-provisioner
           securityContext:
