@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adsb-receiver
+  namespace: adsb
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: adsb-receiver
+  template:
+    metadata:
+      labels:
+        app: adsb-receiver
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: cluster-node-3
+      tolerations:
+        - key: satellite
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: ultrafeeder
+          image: ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder:latest
+          env:
+            - name: TZ
+              value: America/Chicago
+            - name: LAT
+              valueFrom:
+                secretKeyRef:
+                  name: adsb-station-config
+                  key: lat
+            - name: LONG
+              valueFrom:
+                secretKeyRef:
+                  name: adsb-station-config
+                  key: long
+            - name: ALT
+              valueFrom:
+                secretKeyRef:
+                  name: adsb-station-config
+                  key: alt
+            - name: READSB_DEVICE_TYPE
+              value: rtlsdr
+            - name: READSB_GAIN
+              value: auto
+            - name: TAR1090_DISABLE
+              value: "true"
+            - name: GRAPHS1090_DISABLE
+              value: "true"
+            - name: READSB_ENABLE_TRACES
+              value: "false"
+          securityContext:
+            privileged: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: usb-bus
+              mountPath: /dev/bus/usb
+        - name: flightradar24
+          image: ghcr.io/sdr-enthusiasts/docker-flightradar24:latest
+          env:
+            - name: BEASTHOST
+              value: 127.0.0.1
+            - name: BEASTPORT
+              value: "30005"
+            - name: FR24KEY
+              valueFrom:
+                secretKeyRef:
+                  name: adsb-station-config
+                  key: fr24key
+          ports:
+            - name: fr24-web
+              containerPort: 8754
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+      volumes:
+        - name: usb-bus
+          hostPath:
+            path: /dev/bus/usb
+            type: Directory

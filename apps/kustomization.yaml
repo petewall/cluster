@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - home-assistant
   - krr
+  - adsb
   - mealie
   - monitoring
   - ollama
