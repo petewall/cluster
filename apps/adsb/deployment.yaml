@@ -18,8 +18,9 @@ spec:
       nodeSelector:
         kubernetes.io/hostname: cluster-node-3
       tolerations:
-        - key: satellite
-          operator: Exists
+        - key: dedicated
+          operator: Equal
+          value: satellite
           effect: NoSchedule
       containers:
         - name: ultrafeeder
