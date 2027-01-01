@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: tesserae
-          image: ghcr.io/dmellok/tesserae:0.582.0
+          image: ghcr.io/dmellok/tesserae:0.586.0
           ports:
             - containerPort: 8765
               name: http
