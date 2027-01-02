@@ -1,8 +1,19 @@
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: adsb-receiver
   namespace: adsb
+  annotations:
+    ignore-check.kube-linter.io/latest-tag: >-
+      Upstream SDR Enthusiasts images publish and document the rolling latest
+      tag; Renovate cannot pin a stable release tag for these images.
+    ignore-check.kube-linter.io/no-read-only-root-fs: >-
+      These upstream s6 based receiver images initialize runtime configuration
+      and logs in their container filesystem and do not support a read-only root.
+    ignore-check.kube-linter.io/run-as-non-root: >-
+      The ultrafeeder needs root access to the mapped USB device for RTL-SDR
+      operation, and the companion image uses the same root based s6 runtime.
 spec:
   replicas: 1
   strategy:

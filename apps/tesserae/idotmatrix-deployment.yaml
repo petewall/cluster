@@ -1,7 +1,14 @@
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tesserae-idotmatrix
+  annotations:
+    ignore-check.kube-linter.io/run-as-non-root: >-
+      The bridge currently connects to the host BlueZ system D-Bus using the
+      host's root-owned bus socket and writes its pairing token to a
+      root-owned hostPath directory; changing UID requires host-side D-Bus and
+      directory ownership changes first.
 spec:
   replicas: 1
   strategy:
@@ -24,7 +31,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: bridge
-          image: ghcr.io/petewall/tesserae-idotmatrix:0.2.1
+          image: ghcr.io/petewall/tesserae-idotmatrix:0.2.2
           imagePullPolicy: IfNotPresent
           env:
             - name: TESSERAE_URL
