@@ -169,8 +169,13 @@ still run there if they tolerate the taint.
 kubectl get node cluster-node-3 -o wide
 kubectl get node cluster-node-3 -o jsonpath='{.spec.taints}{"\n"}'
 kubectl taint nodes cluster-node-3 satellite:NoSchedule --overwrite
+kubectl taint nodes cluster-node-3 dedicated=satellite:NoSchedule-
 kubectl get node cluster-node-3 -o jsonpath='{.spec.taints}{"\n"}'
 ```
+
+Add the bare `satellite:NoSchedule` taint before removing the legacy
+`dedicated=satellite:NoSchedule` taint so the Pi stays protected while its
+taint is renamed.
 
 The workload must select `kubernetes.io/hostname: cluster-node-3` and tolerate
 the key-only `satellite:NoSchedule` taint. Its pod needs the host system bus
