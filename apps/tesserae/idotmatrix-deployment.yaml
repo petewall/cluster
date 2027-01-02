@@ -31,7 +31,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: bridge
-          image: ghcr.io/petewall/tesserae-idotmatrix:0.2.2
+          image: ghcr.io/petewall/tesserae-idotmatrix:0.3.0
           imagePullPolicy: IfNotPresent
           env:
             - name: TESSERAE_URL
