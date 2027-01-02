@@ -5,6 +5,9 @@ resources:
   - namespace.yaml
   - pvc.yaml
   - deployment.yaml
+  - idotmatrix-deployment.yaml
+  - idotmatrix-network-policy.yaml
+  - idotmatrix-service-account.yaml
   - service.yaml
   - virtual-service.yaml
   - istio-security.yaml

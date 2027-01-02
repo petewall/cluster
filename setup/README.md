@@ -213,6 +213,11 @@ Use `linux-arm64` for `aarch64` and `linux-armv7` for 32-bit `armv7l`. The
 bridge deployment should keep the same node selector and toleration so this
 Pi remains the only eligible worker.
 
+The Flux deployment is kept with Tesserae in
+[`apps/tesserae/idotmatrix-deployment.yaml`](../apps/tesserae/idotmatrix-deployment.yaml).
+Create its initial pairing Secret in the `tesserae` namespace as described in
+[`apps/tesserae/idotmatrix.md`](../apps/tesserae/idotmatrix.md).
+
 ## Deploying Workloads
 
 After the Kubernetes cluster is ready, two things need to be manually installed 

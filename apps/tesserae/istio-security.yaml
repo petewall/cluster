@@ -38,6 +38,25 @@ spec:
     - from:
         - source:
             principals:
-              - cluster.local/ns/tesserae-idotmatrix/sa/tesserae-idotmatrix
-# NOTE: no REGISTRY_ONLY Sidecar. tesserae needs open egress for api.tesserae.ink
-# update checks and whatever connectors get configured.
+              - cluster.local/ns/tesserae/sa/tesserae-idotmatrix
+# Tesserae itself needs open egress to api.tesserae.ink for update checks and
+# configured connectors. The bridge has its own restricted Sidecar below.
+---
+# Import only Tesserae, the Istio control plane, and DNS services for the
+# bridge. REGISTRY_ONLY drops unknown destinations for bridge pods.
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: tesserae-idotmatrix
+  namespace: tesserae
+spec:
+  workloadSelector:
+    labels:
+      app: tesserae-idotmatrix
+  outboundTrafficPolicy:
+    mode: REGISTRY_ONLY
+  egress:
+    - hosts:
+        - "./tesserae.tesserae.svc.cluster.local"
+        - "istio-system/istiod.istio-system.svc.cluster.local"
+        - "kube-system/kube-dns.kube-system.svc.cluster.local"
