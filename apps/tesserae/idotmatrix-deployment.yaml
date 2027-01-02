@@ -62,7 +62,7 @@ spec:
                 - ALL
           volumeMounts:
             - name: system-dbus
-              mountPath: /run/dbus/system_bus_socket
+              mountPath: /var/run/dbus/system_bus_socket
               readOnly: true
             - name: state
               mountPath: /var/lib/tesserae-idotmatrix
