@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tesserae-idotmatrix
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tesserae-idotmatrix
+  template:
+    metadata:
+      labels:
+        app: tesserae-idotmatrix
+    spec:
+      serviceAccountName: tesserae-idotmatrix
+      nodeSelector:
+        kubernetes.io/hostname: cluster-node-3
+      tolerations:
+        - key: satellite
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: bridge
+          image: ghcr.io/petewall/tesserae-idotmatrix:0.2.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TESSERAE_URL
+              value: http://tesserae.tesserae.svc.cluster.local
+            - name: TESSERAE_PAIRING_CODE
+              valueFrom:
+                secretKeyRef:
+                  name: tesserae-idotmatrix-credentials
+                  key: pairing-code
+                  optional: true
+            - name: TESSERAE_TOKEN_FILE
+              value: /var/lib/tesserae-idotmatrix/.token
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsUser: 0
+            runAsGroup: 0
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: system-dbus
+              mountPath: /run/dbus/system_bus_socket
+              readOnly: true
+            - name: state
+              mountPath: /var/lib/tesserae-idotmatrix
+      volumes:
+        - name: system-dbus
+          hostPath:
+            path: /run/dbus/system_bus_socket
+            type: Socket
+        - name: state
+          hostPath:
+            path: /var/lib/tesserae-idotmatrix
+            type: DirectoryOrCreate

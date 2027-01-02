@@ -24,5 +24,20 @@ spec:
         - source:
             principals:
               - cluster.local/ns/istio-system/sa/istio-lan-ingressgateway
+---
+# The bridge uses an injected sidecar for mesh mTLS. Keep this source-specific
+# so the Tesserae REST API remains unavailable to other workloads.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-idotmatrix-bridge
+  namespace: tesserae
+spec:
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/tesserae-idotmatrix/sa/tesserae-idotmatrix
 # NOTE: no REGISTRY_ONLY Sidecar. tesserae needs open egress for api.tesserae.ink
 # update checks and whatever connectors get configured.

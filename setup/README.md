@@ -131,6 +131,88 @@ cluster-node-1   Ready    <none>   450d   v1.32.1
 cluster-node-2   Ready    <none>   450d   v1.32.1
 ```
 
+### Prepare the Raspberry Pi satellite node
+
+`cluster-node-3` is the Ubuntu 24.04.5 LTS Raspberry Pi 3 Model B v1.2. It is
+already joined to MicroK8s (v1.35.6). Its onboard Bluetooth adapter is reserved
+for the iDotMatrix bridge. Keep BlueZ on the host and let the bridge pod use the
+host D-Bus socket; do not run a second `bluetoothd` in a sidecar.
+
+On `cluster-node-3`, install and start BlueZ:
+
+```bash
+sudo apt update
+sudo apt install --yes bluez dbus
+sudo systemctl enable --now bluetooth.service
+sudo systemctl status bluetooth.service --no-pager
+sudo bluetoothctl power on
+```
+
+Check that the controller is present and that the display advertises over BLE.
+Power on the iDotMatrix first:
+
+```bash
+bluetoothctl list
+bluetoothctl show
+bluetoothctl scan on
+```
+
+Look for the iDotMatrix (the Go client discovers devices advertising a name
+starting with `IDM-`). Stop the scan with `Ctrl-C`. The application pod will
+connect through BlueZ after it starts.
+
+From an admin workstation, confirm the node is ready and apply the satellite
+taint. The taint keeps ordinary workloads off this Pi; system DaemonSets may
+still run there if they tolerate the taint.
+
+```bash
+kubectl get node cluster-node-3 -o wide
+kubectl get node cluster-node-3 -o jsonpath='{.spec.taints}{"\n"}'
+kubectl taint nodes cluster-node-3 satellite:NoSchedule --overwrite
+kubectl get node cluster-node-3 -o jsonpath='{.spec.taints}{"\n"}'
+```
+
+The workload must select `kubernetes.io/hostname: cluster-node-3` and tolerate
+the key-only `satellite:NoSchedule` taint. Its pod needs the host system bus
+socket mounted at the same path:
+
+```yaml
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: cluster-node-3
+  tolerations:
+    - key: satellite
+      operator: Exists
+      effect: NoSchedule
+  volumes:
+    - name: system-dbus
+      hostPath:
+        path: /run/dbus/system_bus_socket
+        type: Socket
+  containers:
+    - name: idotmatrix-bridge
+      volumeMounts:
+        - name: system-dbus
+          mountPath: /run/dbus/system_bus_socket
+          readOnly: true
+```
+
+The Go BLE backend talks to BlueZ over D-Bus. The pod's user and the host's
+D-Bus policy must allow access to the system bus and `org.bluez`. Keep this
+mount limited to the bridge pod. The bridge source and build instructions are
+in the [tesserae-idotmatrix repository](https://github.com/petewall/tesserae-idotmatrix).
+The released Go binary runs without a Python runtime.
+
+Check the node architecture before choosing the release asset:
+
+```bash
+uname -m
+```
+
+Use `linux-arm64` for `aarch64` and `linux-armv7` for 32-bit `armv7l`. The
+bridge deployment should keep the same node selector and toleration so this
+Pi remains the only eligible worker.
+
 ## Deploying Workloads
 
 After the Kubernetes cluster is ready, two things need to be manually installed 

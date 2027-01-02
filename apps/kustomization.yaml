@@ -10,3 +10,4 @@ resources:
   - ollama
   - petewall-net
   - tesserae
+  - tesserae-idotmatrix
