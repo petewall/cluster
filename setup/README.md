@@ -182,7 +182,8 @@ spec:
     kubernetes.io/hostname: cluster-node-3
   tolerations:
     - key: satellite
-      operator: Exists
+      operator: Equal
+      value: ""
       effect: NoSchedule
   volumes:
     - name: system-dbus
